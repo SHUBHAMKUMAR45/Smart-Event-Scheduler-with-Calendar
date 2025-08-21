@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Event Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body data-color-scheme="dark">
+    <!-- Header -->
+    <header class="header">
+        <div class="header__left">
+            <button class="btn--icon sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header__title">Smart Scheduler</h1>
+        </div>
+        
+        <div class="header__center">
+            <div class="view-switcher">
+                <button class="view-btn active" data-view="month">Month</button>
+                <button class="view-btn" data-view="week">Week</button>
+                <button class="view-btn" data-view="day">Day</button>
+                <button class="view-btn" data-view="agenda">Agenda</button>
+            </div>
+        </div>
+        
+        <div class="header__right">
+            <button class="btn--icon theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn--icon ai-assistant-toggle">
+                <i class="fas fa-robot"></i>
+            </button>
+            <div class="user-menu">
+                <button class="user-avatar">👨‍💼</button>
+                <div class="user-dropdown hidden">
+                    <div class="dropdown-item">Profile</div>
+                    <div class="dropdown-item">Settings</div>
+                    <div class="dropdown-item">Sign Out</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar__section">
+                <button class="btn btn--primary btn--full-width create-event-btn">
+                    <i class="fas fa-plus"></i> Create Event
+                </button>
+            </div>
+
+            <!-- Mini Calendar -->
+            <div class="sidebar__section">
+                <h3>Quick Navigation</h3>
+                <div class="mini-calendar">
+                    <div class="mini-calendar__header">
+                        <button class="mini-nav-btn" data-direction="prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="mini-calendar__title">August 2025</span>
+                        <button class="mini-nav-btn" data-direction="next">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="mini-calendar__grid">
+                        <div class="mini-day-header">S</div>
+                        <div class="mini-day-header">M</div>
+                        <div class="mini-day-header">T</div>
+                        <div class="mini-day-header">W</div>
+                        <div class="mini-day-header">T</div>
+                        <div class="mini-day-header">F</div>
+                        <div class="mini-day-header">S</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Categories -->
+            <div class="sidebar__section">
+                <h3>Categories</h3>
+                <div class="category-list">
+                    <div class="category-item" data-category="meeting">
+                        <input type="checkbox" checked>
+                        <span class="category-color" style="background: #3B82F6;"></span>
+                        <span>👥 Meeting</span>
+                    </div>
+                    <div class="category-item" data-category="work">
+                        <input type="checkbox" checked>
+                        <span class="category-color" style="background: #10B981;"></span>
+                        <span>💼 Work</span>
+                    </div>
+                    <div class="category-item" data-category="personal">
+                        <input type="checkbox" checked>
+                        <span class="category-color" style="background: #F59E0B;"></span>
+                        <span>🏠 Personal</span>
+                    </div>
+                    <div class="category-item" data-category="presentation">
+                        <input type="checkbox" checked>
+                        <span class="category-color" style="background: #EF4444;"></span>
+                        <span>📊 Presentation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Members -->
+            <div class="sidebar__section">
+                <h3>Team</h3>
+                <div class="team-list">
+                    <div class="team-member">
+                        <span class="member-avatar">👨‍💼</span>
+                        <span class="member-info">
+                            <div class="member-name">John Smith</div>
+                            <div class="member-status online">Online</div>
+                        </span>
+                    </div>
+                    <div class="team-member">
+                        <span class="member-avatar">👩‍💻</span>
+                        <span class="member-info">
+                            <div class="member-name">Sarah Johnson</div>
+                            <div class="member-status busy">Busy</div>
+                        </span>
+                    </div>
+                    <div class="team-member">
+                        <span class="member-avatar">👨‍🔬</span>
+                        <span class="member-info">
+                            <div class="member-name">Mike Chen</div>
+                            <div class="member-status away">Away</div>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Calendar Navigation -->
+            <div class="calendar-nav">
+                <div class="calendar-nav__left">
+                    <button class="nav-btn" data-direction="prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn" data-direction="next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="nav-btn today-btn">Today</button>
+                </div>
+                <h2 class="current-date">August 2025</h2>
+                <div class="calendar-nav__right">
+                    <button class="btn--icon settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calendar Views Container -->
+            <div class="calendar-container">
+                <!-- Month View -->
+                <div class="calendar-view month-view active">
+                    <div class="month-grid">
+                        <div class="month-header">
+                            <div class="day-header">Sunday</div>
+                            <div class="day-header">Monday</div>
+                            <div class="day-header">Tuesday</div>
+                            <div class="day-header">Wednesday</div>
+                            <div class="day-header">Thursday</div>
+                            <div class="day-header">Friday</div>
+                            <div class="day-header">Saturday</div>
+                        </div>
+                        <div class="month-body">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week View -->
+                <div class="calendar-view week-view">
+                    <div class="week-grid">
+                        <div class="time-gutter">
+                            <div class="time-slot"></div>
+                        </div>
+                        <div class="week-header">
+                            <!-- Week days will be generated by JavaScript -->
+                        </div>
+                        <div class="week-body">
+                            <!-- Week time slots will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day View -->
+                <div class="calendar-view day-view">
+                    <div class="day-grid">
+                        <div class="time-gutter">
+                            <!-- Time slots will be generated by JavaScript -->
+                        </div>
+                        <div class="day-body">
+                            <!-- Day events will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agenda View -->
+                <div class="calendar-view agenda-view">
+                    <div class="agenda-container">
+                        <!-- Agenda items will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Assistant Panel -->
+        <div class="ai-assistant hidden">
+            <div class="ai-header">
+                <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+                <button class="btn--icon ai-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="ai-suggestions">
+                <h4>Smart Suggestions</h4>
+                <div class="suggestion-item conflict">
+                    <div class="suggestion-icon">⚠️</div>
+                    <div class="suggestion-content">
+                        <div class="suggestion-title">Scheduling Conflict</div>
+                        <div class="suggestion-text">You have a scheduling conflict on Aug 22 at 2:00 PM</div>
+                        <div class="suggestion-actions">
+                            <button class="btn btn--sm btn--primary">Resolve</button>
+                            <button class="btn btn--sm btn--secondary">Ignore</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="suggestion-item optimization">
+                    <div class="suggestion-icon">💡</div>
+                    <div class="suggestion-content">
+                        <div class="suggestion-title">Productivity Tip</div>
+                        <div class="suggestion-text">Based on your patterns, you're most productive in the morning</div>
+                        <div class="suggestion-actions">
+                            <button class="btn btn--sm btn--primary">Apply</button>
+                            <button class="btn btn--sm btn--secondary">Ignore</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-chat">
+                <div class="chat-messages">
+                    <div class="chat-message ai">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <div class="message-text">Hi! I can help you schedule events, find conflicts, and optimize your calendar. What would you like to do?</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" placeholder="Ask me about your schedule...">
+                    <button class="btn--icon chat-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div class="modal hidden event-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Event</h3>
+                <button class="btn--icon modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="event-form">
+                    <div class="form-group">
+                        <label class="form-label">Event Title</label>
+                        <input type="text" class="form-control" name="title" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Start Date & Time</label>
+                            <input type="datetime-local" class="form-control" name="start" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">End Date & Time</label>
+                            <input type="datetime-local" class="form-control" name="end" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" name="category">
+                            <option value="meeting">👥 Meeting</option>
+                            <option value="work">💼 Work</option>
+                            <option value="personal">🏠 Personal</option>
+                            <option value="presentation">📊 Presentation</option>
+                            <option value="travel">✈️ Travel</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" name="location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Attendees</label>
+                        <div class="attendee-selector">
+                            <div class="attendee-option">
+                                <input type="checkbox" id="attendee-1" value="1">
+                                <label for="attendee-1">👨‍💼 John Smith</label>
+                            </div>
+                            <div class="attendee-option">
+                                <input type="checkbox" id="attendee-2" value="2">
+                                <label for="attendee-2">👩‍💻 Sarah Johnson</label>
+                            </div>
+                            <div class="attendee-option">
+                                <input type="checkbox" id="attendee-3" value="3">
+                                <label for="attendee-3">👨‍🔬 Mike Chen</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Recurring</label>
+                        <select class="form-control" name="recurring">
+                            <option value="">No repeat</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+
+                    <div class="advanced-options">
+                        <button type="button" class="btn btn--secondary toggle-advanced">
+                            <i class="fas fa-chevron-down"></i> Advanced Options
+                        </button>
+                        <div class="advanced-content hidden">
+                            <div class="form-group">
+                                <label class="form-label">Meeting Link</label>
+                                <div class="meeting-links">
+                                    <button type="button" class="btn btn--outline" data-platform="zoom">
+                                        <i class="fas fa-video"></i> Generate Zoom Link
+                                    </button>
+                                    <button type="button" class="btn btn--outline" data-platform="teams">
+                                        <i class="fas fa-users"></i> Generate Teams Link
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" name="reminders"> Email reminders
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" name="weather"> Check weather for outdoor events
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary modal-cancel">Cancel</button>
+                <button class="btn btn--primary event-save">Save Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container"></div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
